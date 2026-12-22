@@ -4,11 +4,7 @@ import { useState, useEffect } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 
-import {
-  ShoppingBag,
-  Menu,
-  X,
-} from "lucide-react";
+import { ShoppingBag, Menu, X } from "lucide-react";
 
 import MobileMenu from "./MobileMenu";
 
@@ -19,36 +15,30 @@ import { useCartStore } from "@/store/cart.store";
 export default function Navbar() {
   const pathname = usePathname();
 
-  const [menuOpen, setMenuOpen] =
-    useState(false);
+  const [menuOpen, setMenuOpen] = useState(false);
   const itemCount = useCartStore((state) =>
-    state.items.reduce((total, item) => total + item.quantity, 0)
+    state.items.reduce((total, item) => total + item.quantity, 0),
   );
 
   useEffect(() => {
-    function handleKeyDown(event: KeyboardEvent) {
-      if (event.key === "Escape") {
+    const media = window.matchMedia("(min-width: 1025px)");
+
+    function handleResize() {
+      if (media.matches) {
         setMenuOpen(false);
       }
     }
 
-    window.addEventListener(
-      "keydown",
-      handleKeyDown
-    );
+    media.addEventListener("change", handleResize);
 
     return () => {
-      window.removeEventListener(
-        "keydown",
-        handleKeyDown
-      );
+      media.removeEventListener("change", handleResize);
     };
   }, []);
 
   return (
     <header className="khana-navbar">
       <div className="khana-navbar-inner">
-
         {/* BRAND */}
 
         <Link
@@ -62,28 +52,17 @@ export default function Navbar() {
 
         {/* DESKTOP NAVIGATION */}
 
-        <nav
-          className="khana-desktop-navigation"
-          aria-label="Main navigation"
-        >
+        <nav className="khana-desktop-navigation" aria-label="Main navigation">
           {mainNavigation.map((item) => {
             const active =
-              pathname === item.href ||
-              pathname.startsWith(
-                `${item.href}/`
-              );
+              pathname === item.href || pathname.startsWith(`${item.href}/`);
 
             return (
               <Link
                 key={item.href}
                 href={item.href}
-                aria-current={
-                  active ? "page" : undefined
-                }
-                className={cn(
-                  "khana-nav-link",
-                  active && "is-active"
-                )}
+                aria-current={active ? "page" : undefined}
+                className={cn("khana-nav-link", active && "is-active")}
               >
                 {item.label}
               </Link>
@@ -94,19 +73,18 @@ export default function Navbar() {
         {/* NAVIGATION ACTIONS */}
 
         <div className="khana-navbar-actions">
-
           <Link
             href="/cart"
             className="khana-cart-link"
             aria-label="Shopping bag"
             onClick={() => setMenuOpen(false)}
           >
-            <ShoppingBag
-              size={24}
-              strokeWidth={1.8}
-            />
+            <ShoppingBag size={24} strokeWidth={1.8} />
             {itemCount > 0 && (
-              <span className="khana-cart-count" aria-label={`${itemCount} items in bag`}>
+              <span
+                className="khana-cart-count"
+                aria-label={`${itemCount} items in bag`}
+              >
                 {itemCount}
               </span>
             )}
@@ -123,16 +101,10 @@ export default function Navbar() {
           <button
             type="button"
             className="khana-mobile-toggle"
-            aria-label={
-              menuOpen
-                ? "Close navigation"
-                : "Open navigation"
-            }
+            aria-label={menuOpen ? "Close navigation" : "Open navigation"}
             aria-expanded={menuOpen}
             aria-controls="mobile-navigation"
-            onClick={() =>
-              setMenuOpen((previous) => !previous)
-            }
+            onClick={() => setMenuOpen((previous) => !previous)}
           >
             {menuOpen ? (
               <X size={28} strokeWidth={1.8} />
@@ -140,14 +112,10 @@ export default function Navbar() {
               <Menu size={28} strokeWidth={1.8} />
             )}
           </button>
-
         </div>
       </div>
 
-      <MobileMenu
-        open={menuOpen}
-        onClose={() => setMenuOpen(false)}
-      />
+      <MobileMenu open={menuOpen} onClose={() => setMenuOpen(false)} />
     </header>
   );
 }

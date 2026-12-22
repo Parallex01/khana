@@ -1,7 +1,9 @@
 "use client";
 
+import { useEffect } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
+import { ArrowUpRight } from "lucide-react";
 
 import {
   AnimatePresence,
@@ -10,7 +12,6 @@ import {
 } from "motion/react";
 
 import { mainNavigation } from "@/data/navigation";
-import { cn } from "@/lib/utils";
 
 interface MobileMenuProps {
   open: boolean;
@@ -24,6 +25,26 @@ export default function MobileMenu({
   const pathname = usePathname();
   const reducedMotion = useReducedMotion();
 
+  const links = [
+    { label: "Home", href: "/" },
+    ...mainNavigation,
+    { label: "Contact", href: "/contact/" },
+  ];
+
+  useEffect(() => {
+    if (!open) return;
+
+    const previousOverflow =
+      document.body.style.overflow;
+
+    document.body.style.overflow = "hidden";
+
+    return () => {
+      document.body.style.overflow =
+        previousOverflow;
+    };
+  }, [open]);
+
   return (
     <AnimatePresence>
       {open && (
@@ -31,72 +52,60 @@ export default function MobileMenu({
           id="mobile-navigation"
           aria-label="Mobile navigation"
           className="khana-mobile-menu"
-
-          initial={{
-            clipPath: "inset(0 0 100% 0)",
-          }}
-
-          animate={{
-            clipPath: "inset(0 0 0% 0)",
-          }}
-
-          exit={{
-            clipPath: "inset(0 0 100% 0)",
-          }}
-
+          initial={{ opacity: 0, y: -8 }}
+          animate={{ opacity: 1, y: 0 }}
+          exit={{ opacity: 0, y: -8 }}
           transition={{
-            duration: reducedMotion ? 0 : 0.4,
-            ease: [0.76, 0, 0.24, 1],
+            duration: reducedMotion ? 0 : 0.22,
           }}
         >
           <div className="khana-mobile-menu-content">
+            <div className="khana-mobile-links">
+              {links.map((item) => {
+                const href =
+                  item.href.replace(/\/$/, "") || "/";
+
+                const current =
+                  pathname.replace(/\/$/, "") || "/";
+
+                const active =
+                  current === href ||
+                  (href !== "/" &&
+                    current.startsWith(`${href}/`));
+
+                return (
+                  <Link
+                    key={item.href}
+                    href={item.href}
+                    onClick={onClose}
+                    aria-current={
+                      active ? "page" : undefined
+                    }
+                    className={
+                      `khana-mobile-nav-link ${
+                        active ? "is-active" : ""
+                      }`
+                    }
+                  >
+                    <span>{item.label}</span>
+
+                    <ArrowUpRight
+                      size={19}
+                      strokeWidth={1.5}
+                    />
+                  </Link>
+                );
+              })}
+            </div>
 
             <Link
-              href="/"
-              onClick={onClose}
-              className="khana-mobile-nav-link"
-            >
-              Home
-            </Link>
-
-            {mainNavigation.map((item) => (
-              <Link
-                key={item.href}
-                href={item.href}
-                onClick={onClose}
-                className={cn(
-                  "khana-mobile-nav-link",
-                  pathname === item.href &&
-                    "is-active"
-                )}
-              >
-                {item.label}
-              </Link>
-            ))}
-
-            <Link
-              href="/contact"
-              onClick={onClose}
-              className="khana-mobile-nav-link"
-            >
-              Contact
-            </Link>
-
-            <Link
-              href="/menu"
+              href="/menu/"
               onClick={onClose}
               className="khana-mobile-order"
             >
-              Order Now
+              Order now
+              <ArrowUpRight size={19} />
             </Link>
-
-          </div>
-
-          <div
-            className="khana-mobile-wordmark"
-            aria-hidden="true"
-          >
-            KHANA
           </div>
         </motion.nav>
       )}

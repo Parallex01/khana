@@ -1292,14 +1292,72 @@ function KitchenScene({
 }
 
 /* =========================================
+   RESPONSIVE CAMERA
+========================================= */
+
+function ResponsiveKitchenCamera() {
+  const { camera, size, invalidate } = useThree();
+
+  useEffect(() => {
+    if (!(camera instanceof THREE.PerspectiveCamera)) {
+      return;
+    }
+
+    if (!size.width || !size.height) {
+      return;
+    }
+
+    const aspect = size.width / size.height;
+    const compact = size.width < 700;
+
+    if (compact) {
+      camera.position.set(0, 10.8, 9.8);
+
+      camera.fov = 36;
+
+      camera.zoom = Math.min(
+        1.05,
+        aspect * 0.86
+      );
+
+      camera.lookAt(0, 0, -0.4);
+    } else {
+      camera.position.set(0, 9.8, 9.3);
+
+      camera.fov = 32;
+
+      camera.zoom = 1.25;
+
+      camera.lookAt(0, 0, -0.65);
+    }
+
+    camera.aspect = aspect;
+    camera.updateProjectionMatrix();
+
+    invalidate();
+
+  }, [
+    camera,
+    size.width,
+    size.height,
+    invalidate,
+  ]);
+
+  return null;
+}
+
+/* =========================================
    MAIN CANVAS
 ========================================= */
 
-export default function KitchenCanvas(props: KitchenCanvasProps) {
+export default function KitchenCanvas(
+  props: KitchenCanvasProps
+) {
   return (
     <Canvas
       shadows="percentage"
       dpr={[1, 1.5]}
+
       camera={{
         position: [0, 9.8, 9.3],
         fov: 32,
@@ -1307,40 +1365,47 @@ export default function KitchenCanvas(props: KitchenCanvasProps) {
         near: 0.1,
         far: 100,
       }}
+
       gl={{
         antialias: true,
-
         alpha: false,
-
         powerPreference: "high-performance",
       }}
+
       style={{
         touchAction: "none",
+        width: "100%",
+        height: "100%",
       }}
+
       onCreated={({ camera, gl }) => {
         camera.lookAt(0, 0, -0.65);
+
         camera.updateProjectionMatrix();
 
-        gl.toneMapping = THREE.ACESFilmicToneMapping;
+        gl.toneMapping =
+          THREE.ACESFilmicToneMapping;
 
         gl.toneMappingExposure = 1.15;
       }}
+
       fallback={
         <div
           style={{
-            padding: "30px",
+            padding: "24px",
             color: "#ffffff",
+            fontSize: "14px",
           }}
         >
-          Your browser does not support WebGL. You can still use the ingredient
-          controls below.
+          Your browser does not support WebGL.
+          You can still add ingredients using
+          the controls below.
         </div>
       }
     >
+      <ResponsiveKitchenCamera />
+
       <KitchenScene {...props} />
     </Canvas>
   );
 }
-
-
-

@@ -221,13 +221,6 @@ export default function MealBuilderPage() {
             />
 
             <div
-              className={styles.liveIndicator}
-            >
-              <span />
-              LIVE KITCHEN
-            </div>
-
-            <div
               className={styles.instruction}
             >
               Pick ingredients from the

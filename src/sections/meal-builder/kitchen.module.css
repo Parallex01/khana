@@ -604,3 +604,279 @@
     padding: 20px;
   }
 }
+
+
+/* =========================================
+   RESPONSIVE KITCHEN EXPERIENCE
+========================================= */
+
+.desktopHint {
+  display: inline;
+}
+
+.mobileHint {
+  display: none;
+}
+
+@media (max-width: 900px) {
+  .layout {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 24px;
+  }
+
+  .station,
+  .receipt {
+    min-width: 0;
+    width: 100%;
+  }
+
+  .canvas {
+    height: auto;
+    aspect-ratio: 1.35 / 1;
+  }
+}
+
+@media (max-width: 600px) {
+  .page {
+    width: 100%;
+    min-width: 0;
+
+    padding: 24px 12px 40px;
+  }
+
+  /* Header */
+
+  .header {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+
+    align-items: start;
+    gap: 12px;
+
+    margin-bottom: 20px;
+  }
+
+  .header h1 {
+    font-family: var(--font-manrope);
+    font-size: clamp(25px, 7vw, 34px);
+    font-weight: 800;
+    line-height: 1.12;
+    letter-spacing: -0.035em;
+    text-transform: none;
+  }
+
+  .header p {
+    max-width: 270px;
+
+    margin: 8px 0 0;
+
+    color: #aaa;
+    font-size: 13px;
+    line-height: 1.6;
+  }
+
+  .header button {
+    min-width: 64px;
+    min-height: 44px;
+
+    padding: 8px 12px;
+
+    font-size: 12px;
+    white-space: nowrap;
+  }
+
+  .eyebrow,
+  .liveIndicator,
+  .receiptBrand,
+  .receiptNote {
+    display: none;
+  }
+
+  /* Workspace */
+
+  .layout {
+    gap: 20px;
+  }
+
+  .station {
+    border-color: #333;
+    overflow: hidden;
+  }
+
+  /* Bowl selector */
+
+  .tools {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto auto;
+
+    align-items: center;
+    gap: 7px;
+
+    padding: 10px;
+  }
+
+  .tools span {
+    margin: 0;
+
+    font-size: 10px;
+    letter-spacing: 0;
+    line-height: 1.4;
+  }
+
+  .tools button {
+    min-height: 44px;
+
+    padding: 8px 12px;
+
+    font-size: 11px;
+  }
+
+  /* 3D workspace */
+
+  .canvas {
+    width: 100%;
+    height: auto;
+    min-height: 0;
+
+    aspect-ratio: 1.12 / 1;
+  }
+
+  .canvas canvas {
+    width: 100%;
+    height: 100%;
+  }
+
+  /* Instructions */
+
+  .instruction {
+    bottom: 8px;
+
+    width: max-content;
+    max-width: calc(100% - 16px);
+
+    padding: 7px 10px;
+
+    font-size: 11px;
+    line-height: 1.4;
+
+    background: rgba(16, 16, 16, 0.85);
+  }
+
+  .desktopHint {
+    display: none;
+  }
+
+  .mobileHint {
+    display: inline;
+  }
+
+  /* Ingredient controls */
+
+  .ingredients {
+    grid-template-columns:
+      repeat(2, minmax(0, 1fr));
+
+    gap: 1px;
+    background: #333;
+  }
+
+  .ingredients button {
+    position: relative;
+
+    justify-content: center;
+
+    min-width: 0;
+    min-height: 76px;
+
+    padding: 12px 30px 12px 12px;
+
+    cursor: pointer;
+    touch-action: manipulation;
+
+    background: #1c1c1c;
+  }
+
+  .ingredients button::after {
+    content: "+";
+
+    position: absolute;
+    top: 50%;
+    right: 10px;
+
+    transform: translateY(-50%);
+
+    color: #aaa;
+    font-size: 22px;
+    font-weight: 400;
+  }
+
+  .ingredients button[aria-pressed="true"] {
+    background: #351719;
+    border-color: #d10d14;
+  }
+
+  .ingredients button[aria-pressed="true"]::after {
+    content: "✓";
+    color: #f5f5f5;
+    font-size: 16px;
+  }
+
+  .ingredients strong {
+    font-size: 12px;
+    line-height: 1.4;
+  }
+
+  .ingredients span {
+    font-size: 12px;
+    color: #b5b5b5;
+  }
+
+  /* Order summary */
+
+  .receipt {
+    position: static;
+    padding: 20px 16px;
+  }
+
+  .receipt h2 {
+    font-size: 25px;
+    line-height: 1.15;
+  }
+
+  .receipt h3 {
+    font-size: 12px;
+  }
+
+  .season {
+    min-height: 44px;
+  }
+
+  .lines button {
+    min-width: 44px;
+    min-height: 44px;
+  }
+
+  .order {
+    min-height: 52px;
+    font-size: 14px;
+  }
+}
+
+@media (max-width: 360px) {
+  .page {
+    padding-inline: 10px;
+  }
+
+  .tools {
+    gap: 5px;
+    padding: 8px;
+  }
+
+  .tools button {
+    padding-inline: 9px;
+  }
+
+  .ingredients strong {
+    font-size: 11px;
+  }
+}
