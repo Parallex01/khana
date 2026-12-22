@@ -7,7 +7,9 @@ import {
   type ThreeEvent,
 } from "@react-three/fiber";
 
-import { RoundedBox, Billboard, ContactShadows } from "@react-three/drei";
+import { RoundedBox, Billboard, ContactShadows, OrbitControls } from "@react-three/drei";
+import type { OrbitControls as OrbitControlsImpl } from "three-stdlib";
+import styles from "./camera-controls.module.css";
 
 import { useEffect, useMemo, useRef, useState } from "react";
 
@@ -957,6 +959,9 @@ function KitchenScene({
   });
 
   const hasMoved = useRef(false);
+  const activePointer = useRef<number | null>(null);
+  const touches = useRef(new Set<number>());
+  const cameraGesture = useRef(false);
 
   const raycaster = useMemo(() => new THREE.Raycaster(), []);
 
@@ -982,12 +987,13 @@ function KitchenScene({
     id: string,
     origin: Position,
   ) {
-    if (dragRef.current) return;
+    if (dragRef.current || cameraGesture.current) return;
 
     if (event.nativeEvent.button !== 0) {
       return;
     }
 
+    activePointer.current = event.nativeEvent.pointerId;
     startPointer.current = {
       x: event.nativeEvent.clientX,
       y: event.nativeEvent.clientY,
@@ -1011,6 +1017,7 @@ function KitchenScene({
 
   useEffect(() => {
     function handleMove(event: PointerEvent) {
+      if (cameraGesture.current || event.pointerId !== activePointer.current) return;
       const current = dragRef.current;
 
       if (!current || current.returning) {
@@ -1054,7 +1061,14 @@ function KitchenScene({
       });
     }
 
-    function handleRelease() {
+    function handleRelease(event: PointerEvent) {
+      touches.current.delete(event.pointerId);
+      if (cameraGesture.current) {
+        if (!touches.current.size) cameraGesture.current = false;
+        return;
+      }
+      if (event.pointerId !== activePointer.current) return;
+      activePointer.current = null;
       const current = dragRef.current;
 
       if (!current || current.returning) {
@@ -1100,6 +1114,7 @@ function KitchenScene({
     }
 
     function handleCancel() {
+      activePointer.current = null;
       const current = dragRef.current;
 
       if (!current) return;
@@ -1112,22 +1127,42 @@ function KitchenScene({
       });
     }
 
+    function handleDown(event: PointerEvent) {
+      if (event.pointerType !== "touch") return;
+      touches.current.add(event.pointerId);
+      if (touches.current.size > 1) {
+        cameraGesture.current = true;
+        handleCancel();
+      }
+    }
+    function cancelPointer(event: PointerEvent) {
+      touches.current.delete(event.pointerId);
+      if (!touches.current.size) cameraGesture.current = false;
+      handleCancel();
+    }
+    function blur() {
+      touches.current.clear();
+      cameraGesture.current = false;
+      handleCancel();
+    }
+    gl.domElement.addEventListener("pointerdown", handleDown, true);
     window.addEventListener("pointermove", handleMove);
 
     window.addEventListener("pointerup", handleRelease);
 
-    window.addEventListener("pointercancel", handleCancel);
+    window.addEventListener("pointercancel", cancelPointer);
 
-    window.addEventListener("blur", handleCancel);
+    window.addEventListener("blur", blur);
 
     return () => {
+      gl.domElement.removeEventListener("pointerdown", handleDown, true);
       window.removeEventListener("pointermove", handleMove);
 
       window.removeEventListener("pointerup", handleRelease);
 
-      window.removeEventListener("pointercancel", handleCancel);
+      window.removeEventListener("pointercancel", cancelPointer);
 
-      window.removeEventListener("blur", handleCancel);
+      window.removeEventListener("blur", blur);
     };
   }, [camera, gl, pointer, raycaster, plane, intersection, large, onAdd]);
 
@@ -1295,8 +1330,10 @@ function KitchenScene({
    RESPONSIVE CAMERA
 ========================================= */
 
-function ResponsiveKitchenCamera() {
+function ResponsiveKitchenCamera({ actions }: { actions: React.RefObject<((action: string) => void) | null> }) {
   const { camera, size, invalidate } = useThree();
+  const controls = useRef<OrbitControlsImpl>(null);
+  const correction = useMemo(() => new THREE.Vector3(), []);
 
   useEffect(() => {
     if (!(camera instanceof THREE.PerspectiveCamera)) {
@@ -1333,6 +1370,14 @@ function ResponsiveKitchenCamera() {
 
     camera.aspect = aspect;
     camera.updateProjectionMatrix();
+    const orbit = controls.current;
+    if (orbit) {
+      orbit.target.set(0, 0, compact ? -0.4 : -0.65);
+      orbit.minDistance = camera.position.distanceTo(orbit.target) * 0.5;
+      orbit.maxDistance = camera.position.distanceTo(orbit.target) * 1.35;
+      orbit.update();
+      orbit.saveState();
+    }
 
     invalidate();
 
@@ -1343,8 +1388,44 @@ function ResponsiveKitchenCamera() {
     invalidate,
   ]);
 
-  return null;
+  useEffect(() => {
+    actions.current = (action) => {
+      const orbit = controls.current;
+      if (!orbit) return;
+      if (action === "reset") {
+        // Drain pending damping before restoring the responsive saved view.
+        orbit.enableDamping = false;
+        orbit.update();
+        orbit.reset();
+        orbit.enableDamping = true;
+      } else if (action === "in") orbit.dollyIn(0.85);
+      else orbit.dollyOut(0.85);
+      orbit.update();
+      invalidate();
+    };
+    return () => { actions.current = null; };
+  }, [actions, invalidate]);
+
+  useFrame(() => {
+    const orbit = controls.current;
+    if (!orbit) return;
+    correction.copy(orbit.target);
+    orbit.target.clamp(
+      lowerBound,
+      upperBound,
+    );
+    correction.sub(orbit.target);
+    camera.position.sub(correction);
+  });
+
+  return <OrbitControls ref={controls} enableRotate={false} enableDamping dampingFactor={0.12}
+    screenSpacePanning panSpeed={0.7} zoomSpeed={0.7}
+    mouseButtons={{ RIGHT: THREE.MOUSE.PAN }}
+    touches={{ TWO: THREE.TOUCH.DOLLY_PAN }} />;
 }
+
+const lowerBound = new THREE.Vector3(-2.5, -1.5, -2.5);
+const upperBound = new THREE.Vector3(2.5, 1.5, 1.5);
 
 /* =========================================
    MAIN CANVAS
@@ -1353,7 +1434,9 @@ function ResponsiveKitchenCamera() {
 export default function KitchenCanvas(
   props: KitchenCanvasProps
 ) {
+  const actions = useRef<((action: string) => void) | null>(null);
   return (
+    <div className={styles.viewport} onContextMenu={(event) => event.preventDefault()}>
     <Canvas
       shadows="percentage"
       dpr={[1, 1.5]}
@@ -1403,9 +1486,15 @@ export default function KitchenCanvas(
         </div>
       }
     >
-      <ResponsiveKitchenCamera />
+      <ResponsiveKitchenCamera actions={actions} />
 
       <KitchenScene {...props} />
     </Canvas>
+    <div className={styles.controls} role="group" aria-label="Kitchen camera">
+      <button type="button" aria-label="Zoom in" onClick={() => actions.current?.("in")}>+</button>
+      <button type="button" aria-label="Zoom out" onClick={() => actions.current?.("out")}>−</button>
+      <button type="button" onClick={() => actions.current?.("reset")}>Reset View</button>
+    </div>
+    </div>
   );
 }
