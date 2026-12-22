@@ -6117,3 +6117,185 @@ video {
   }
 
 }
+
+
+/* =========================================
+   KHANA — DISH DETAIL PAGE
+========================================= */
+
+main.khana-detail {
+  width: min(1440px, 92%);
+  margin-inline: auto;
+  padding-top: 40px;
+  padding-bottom: 80px;
+  color: #f5f5f5;
+}
+
+.khana-detail > .khana-text-link {
+  display: inline-flex;
+  align-items: center;
+  margin-bottom: 28px;
+  color: #c5c5c5;
+  font-size: 13px;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.khana-detail > .khana-text-link:hover {
+  color: #ffffff;
+}
+
+/* Main layout */
+
+.khana-detail .khana-detail-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 0.9fr);
+  align-items: center;
+  gap: clamp(32px, 6vw, 100px);
+}
+
+/* Food image */
+
+.khana-detail .khana-detail-grid > img {
+  display: block;
+  width: 100%;
+  height: auto;
+  min-height: 0;
+  max-height: 580px;
+  aspect-ratio: 1 / 1;
+  object-fit: contain;
+  object-position: center;
+  padding: clamp(20px, 3vw, 48px);
+  background: #eae7e2;
+  box-sizing: border-box;
+}
+
+/* Dish information */
+
+.khana-detail .khana-detail-grid > div {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: center;
+  gap: 0;
+  min-width: 0;
+}
+
+/* Heading */
+
+.khana-detail .display-heading {
+  margin: 0 0 24px;
+  font-size: clamp(36px, 4.2vw, 72px);
+  line-height: 1.04;
+  letter-spacing: -0.035em;
+  color: #f5f5f5;
+  overflow-wrap: break-word;
+}
+
+/* Description */
+
+.khana-detail .khana-detail-description {
+  max-width: 540px;
+  margin: 0 0 26px;
+  font-size: 16px;
+  line-height: 1.8;
+  color: #bcbcbc;
+}
+
+/* Ingredients */
+
+.khana-detail .khana-detail-grid h2 {
+  margin: 0 0 14px !important;
+  color: #f5f5f5;
+  font-size: 16px !important;
+  font-weight: 600;
+}
+
+.khana-detail .khana-ingredient-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 0 0 30px;
+}
+
+.khana-detail .khana-ingredient-list span {
+  display: inline-flex;
+  align-items: center;
+  padding: 9px 13px;
+  background: #1c1c1c;
+  border: 1px solid #383838;
+  color: #dddddd;
+  font-size: 12px;
+  font-weight: 500;
+  text-transform: none;
+  letter-spacing: 0;
+}
+
+/* Price */
+
+.khana-detail .khana-detail-price {
+  display: block;
+  margin: 0 0 22px;
+  color: #f5f5f5;
+  font-size: 34px;
+  line-height: 1;
+  font-weight: 700;
+}
+
+/* Order button */
+
+.khana-detail .khana-detail-grid button {
+  min-height: 52px;
+  transition:
+    background-color 200ms ease,
+    transform 200ms ease;
+}
+
+.khana-detail .khana-detail-grid button:hover {
+  transform: translateY(-2px);
+}
+
+/* Tablet */
+
+@media (max-width: 1024px) {
+  .khana-detail .khana-detail-grid {
+    gap: 32px;
+  }
+
+  .khana-detail .display-heading {
+    font-size: clamp(32px, 5vw, 56px);
+  }
+}
+
+/* Mobile */
+
+@media (max-width: 768px) {
+  main.khana-detail {
+    width: 90%;
+    padding-top: 24px;
+    padding-bottom: 48px;
+  }
+
+  .khana-detail .khana-detail-grid {
+    grid-template-columns: 1fr;
+    gap: 32px;
+  }
+
+  .khana-detail .khana-detail-grid > img {
+    max-height: 440px;
+    padding: 20px;
+  }
+
+  .khana-detail .display-heading {
+    font-size: clamp(34px, 8vw, 52px);
+    margin-bottom: 18px;
+  }
+
+  .khana-detail .khana-detail-description {
+    font-size: 15px;
+  }
+
+  .khana-detail .khana-detail-price {
+    font-size: 30px;
+  }
+}

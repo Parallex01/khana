@@ -68,12 +68,6 @@ export default function MenuPage({
         <div className={styles.container}>
           <div className={styles.headerLayout}>
             <div>
-              <div className={styles.eyebrow}>
-                <span className={styles.redDot} />
-                THE KHANA MENU
-                <span className={styles.eyebrowLine} />
-                01
-              </div>
 
               <h1 className={styles.heading}>
                 GOOD FOOD.
@@ -188,9 +182,6 @@ export default function MenuPage({
         <div className={styles.container}>
           <div className={styles.collectionHeader}>
             <div>
-              <p className={styles.collectionEyebrow}>
-                EXPLORE THE MENU
-              </p>
 
               <h2>
                 {activeCategory === "all"

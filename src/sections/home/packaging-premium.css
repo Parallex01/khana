@@ -428,3 +428,112 @@
     transition: none !important;
   }
 }
+
+
+/* ========================================
+   FIX — HEADING AND OPEN LID SPACING
+======================================== */
+
+.khana-packaging .khana-packaging-header {
+  position: relative;
+
+  margin: 0 0 36px;
+
+  z-index: 2;
+}
+
+.khana-packaging .khana-packaging-header h2 {
+  font-size: clamp(32px, 4.5vw, 72px);
+  line-height: 1.05;
+}
+
+/* Reserve space for the fully opened lid */
+
+.khana-packaging .khana-packaging-stage {
+  height: calc(var(--box-size) * 1.65 + 155px);
+
+  padding-top: 100px;
+
+  overflow: visible;
+}
+
+.khana-packaging .khana-package-rotation {
+  margin-top: calc(var(--box-size) * 0.62);
+}
+
+/* Keep the shadow underneath the box */
+
+.khana-packaging .khana-packaging-stage::before {
+  bottom: 4%;
+}
+
+/* Tablet */
+
+@media (max-width: 900px) {
+  .khana-packaging .khana-packaging-header {
+    margin-bottom: 24px;
+  }
+
+  .khana-packaging .khana-packaging-stage {
+    height: calc(var(--box-size) * 1.65 + 125px);
+
+    padding-top: 70px;
+  }
+}
+
+/* Mobile */
+
+@media (max-width: 600px) {
+  .khana-packaging .khana-packaging-stage {
+    height: calc(var(--box-size) * 1.65 + 105px);
+
+    padding-top: 50px;
+  }
+}
+
+
+/* ========================================
+   FIX — DOUBLE-SIDED PULL TAB
+======================================== */
+
+.khana-packaging
+  .khana-package-pull-tab span {
+  backface-visibility: hidden;
+
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+
+  white-space: nowrap;
+}
+
+/* OPEN BOX */
+
+.khana-packaging
+  .khana-package-model:not(.is-packed)
+  .khana-tab-exterior {
+  transform: translateZ(1px);
+}
+
+.khana-packaging
+  .khana-package-model:not(.is-packed)
+  .khana-tab-interior {
+  transform: rotateY(180deg) translateZ(1px);
+}
+
+/* CLOSED BOX */
+
+.khana-packaging
+  .khana-package-model.is-packed
+  .khana-tab-exterior {
+  transform: rotateZ(180deg) translateZ(1px);
+}
+
+.khana-packaging
+  .khana-package-model.is-packed
+  .khana-tab-interior {
+  transform:
+    rotateY(180deg)
+    rotateZ(180deg)
+    translateZ(1px);
+}

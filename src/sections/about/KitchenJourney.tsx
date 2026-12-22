@@ -216,9 +216,6 @@ export default function KitchenJourney() {
       <div className={styles.container}>
         <div className={styles.journeyHeader}>
           <div>
-            <p className={styles.eyebrow}>
-              03 / THE KHANA JOURNEY
-            </p>
 
             <h2 className={styles.sectionTitle}>
               FROM FIRE TO
@@ -264,14 +261,7 @@ export default function KitchenJourney() {
         <div className={styles.journeyWorkspace}>
           <div className={styles.journeyVisual}>
             <div className={styles.visualTop}>
-              <span>
-                KITCHEN STAGE / {stage.number}
-              </span>
 
-              <span className={styles.live}>
-                <i />
-                IN THE KITCHEN
-              </span>
             </div>
 
             <div

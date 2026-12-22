@@ -52,10 +52,6 @@ export default function AboutPage() {
         <div className={styles.container}>
           <div className={styles.heroGrid}>
             <div className={styles.heroCopy}>
-              <p className={styles.eyebrow}>
-                <span className={styles.dot} />
-                01 / BEHIND THE FOOD
-              </p>
 
               <h1 className={styles.heroTitle}>
                 GOOD FOOD.
@@ -92,10 +88,6 @@ export default function AboutPage() {
             {/* ANIMATED WOK ILLUSTRATION */}
 
             <div className={styles.heroArtwork}>
-              <div className={styles.artworkTop}>
-                <span>THE KHANA KITCHEN</span>
-                <span>FIG. 01</span>
-              </div>
 
               <div className={styles.artworkCenter}>
                 <div className={styles.orbitOuter} />
@@ -230,10 +222,6 @@ export default function AboutPage() {
                 />
               </div>
 
-              <div className={styles.artworkBottom}>
-                <span>COOKED WITH INTENTION</span>
-                <span>EST. FOR THE HUNGRY</span>
-              </div>
             </div>
           </div>
         </div>
@@ -278,9 +266,6 @@ export default function AboutPage() {
         <div className={styles.container}>
           <div className={styles.storyGrid}>
             <div>
-              <p className={styles.eyebrow}>
-                02 / THE IDEA
-              </p>
 
               <h2 className={styles.sectionTitle}>
                 FOOD THAT
@@ -334,9 +319,6 @@ export default function AboutPage() {
         <div className={styles.container}>
           <div className={styles.philosophyGrid}>
             <div className={styles.philosophyHeading}>
-              <p className={styles.eyebrow}>
-                04 / WHAT WE BELIEVE
-              </p>
 
               <h2>
                 NO
@@ -374,10 +356,6 @@ export default function AboutPage() {
                     <p>{principle.description}</p>
                   </div>
 
-                  <ArrowUpRight
-                    className={styles.principleArrow}
-                    size={24}
-                  />
                 </article>
               ))}
             </div>
@@ -393,7 +371,7 @@ export default function AboutPage() {
         <div className={styles.container}>
           <div className={styles.ctaInner}>
             <div>
-              <p>05 / YOUR TURN</p>
+
 
               <h2>HUNGRY YET?</h2>
 
@@ -409,7 +387,7 @@ export default function AboutPage() {
                 className={styles.whiteButton}
               >
                 EXPLORE MENU
-                <ArrowUpRight size={21} />
+    
               </Link>
 
               <Link
@@ -417,7 +395,7 @@ export default function AboutPage() {
                 className={styles.outlineButton}
               >
                 BUILD YOUR MEAL
-                <ArrowUpRight size={21} />
+
               </Link>
             </div>
           </div>

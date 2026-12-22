@@ -1,3 +1,5 @@
-import MenuPage from "@/sections/menu/MenuPage";
+﻿import MenuPage from "@/sections/menu/MenuPage";
 
-export default function Page() { return <MenuPage />; }
+export default function Page() {
+  return <MenuPage />;
+}

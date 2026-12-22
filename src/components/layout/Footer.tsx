@@ -98,12 +98,7 @@ export default function Footer() {
 
       </div>
 
-      <div
-        className="khana-footer-wordmark"
-        aria-hidden="true"
-      >
-        KHANA
-      </div>
+      
 
     </footer>
   );
