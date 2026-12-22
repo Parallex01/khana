@@ -1,0 +1,1 @@
+export default function OrderProgress() { return <div className="khana-track-steps"><div className="is-current"><span>01</span><strong>Order received</strong></div><div><span>02</span><strong>In the kitchen</strong></div><div><span>03</span><strong>On the way</strong></div></div>; }

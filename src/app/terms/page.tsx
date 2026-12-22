@@ -1,0 +1,2 @@
+import PageShell from "@/components/ui/PageShell";
+export default function Page() { return <PageShell eyebrow="THE SMALL PRINT" title="FAIR AND SIMPLE." intro="A few clear expectations for ordering from KHANA."><div className="khana-prose"><h2>Orders</h2><p>Orders are prepared after confirmation. Please check your delivery details carefully before placing an order.</p><h2>Delivery</h2><p>Delivery times are estimates and may change with kitchen volume, traffic or weather.</p></div></PageShell>; }

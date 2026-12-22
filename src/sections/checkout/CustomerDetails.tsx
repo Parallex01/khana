@@ -1,0 +1,1 @@
+export default function CustomerDetails() { return <fieldset className="khana-form"><legend>Customer details</legend><label>Name<input name="name" required /></label><label>Phone<input name="phone" required /></label></fieldset>; }

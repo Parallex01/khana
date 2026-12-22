@@ -1,0 +1,1 @@
+export const faq = [{ question: "Do you deliver?", answer: "Yes. Every KHANA dish is packed to travel well." }, { question: "How long does an order take?", answer: "Most orders leave our kitchen in around 30–40 minutes." }, { question: "Can I customise my meal?", answer: "Use the Build Your Meal station for customisable bowls." }] as const;

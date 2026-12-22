@@ -1,0 +1,606 @@
+
+/* =========================================
+   KHANA — PROCEDURAL KITCHEN
+========================================= */
+
+.page {
+  min-height: 75vh;
+
+  padding:
+    32px
+    clamp(16px, 4vw, 64px)
+    64px;
+
+  background: #101010;
+  color: #f5f5f5;
+}
+
+/* =========================================
+   HEADER
+========================================= */
+
+.header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+
+  gap: 16px;
+
+  max-width: 1600px;
+
+  margin: 0 auto 24px;
+}
+
+.eyebrow {
+  display: block;
+
+  margin-bottom: 10px;
+
+  color: #d10d14;
+
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.15em;
+}
+
+.header h1 {
+  margin: 0;
+
+  font-family:
+    var(--font-anton),
+    Impact,
+    sans-serif;
+
+  font-size:
+    clamp(32px, 5vw, 68px);
+
+  font-weight: 900;
+  line-height: 1;
+  letter-spacing: -0.025em;
+}
+
+.header p {
+  margin: 8px 0;
+
+  color: #aaa;
+
+  font-size: 14px;
+}
+
+.header button,
+.tools button {
+  padding: 10px 16px;
+
+  border: 1px solid #555;
+
+  background: transparent;
+  color: inherit;
+
+  font-size: 11px;
+  font-weight: 800;
+
+  transition:
+    background 180ms ease,
+    border-color 180ms ease;
+}
+
+.header button:hover,
+.tools button:hover {
+  border-color: #d10d14;
+}
+
+/* =========================================
+   MAIN WORKSPACE
+========================================= */
+
+.layout {
+  display: grid;
+
+  grid-template-columns:
+    minmax(0, 1fr)
+    290px;
+
+  align-items: start;
+
+  gap: 20px;
+
+  max-width: 1600px;
+
+  margin: auto;
+}
+
+.station {
+  min-width: 0;
+
+  overflow: hidden;
+
+  border: 1px solid #363636;
+}
+
+/* =========================================
+   KITCHEN TOOLBAR
+========================================= */
+
+.tools {
+  display: flex;
+  align-items: center;
+
+  gap: 10px;
+
+  padding: 12px 16px;
+
+  background: #202020;
+
+  font-size: 12px;
+}
+
+.tools span {
+  margin-right: auto;
+
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+}
+
+.tools button[aria-pressed="true"],
+.ingredients button[aria-pressed="true"] {
+  border-color: #d10d14;
+
+  background: #40191b;
+}
+
+/* =========================================
+   THREE.JS CANVAS
+========================================= */
+
+.canvas {
+  position: relative;
+
+  width: 100%;
+  height: clamp(480px, 72svh, 750px);
+
+  overflow: hidden;
+
+  background: #1b1d1e;
+}
+
+.canvas canvas {
+  display: block;
+
+  width: 100%;
+  height: 100%;
+}
+
+.loading {
+  display: grid;
+  place-items: center;
+
+  width: 100%;
+  height: 100%;
+
+  color: #aaa;
+
+  font-size: 14px;
+}
+
+/* LIVE INDICATOR */
+
+.liveIndicator {
+  position: absolute;
+
+  top: 18px;
+  left: 18px;
+
+  display: flex;
+  align-items: center;
+
+  gap: 8px;
+
+  padding: 8px 12px;
+
+  background: rgba(0, 0, 0, 0.6);
+
+  color: #eee;
+
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 0.12em;
+
+  pointer-events: none;
+}
+
+.liveIndicator span {
+  width: 7px;
+  height: 7px;
+
+  border-radius: 50%;
+
+  background: #d10d14;
+
+  box-shadow:
+    0 0 10px #d10d14;
+
+  animation:
+    kitchenPulse 1.8s infinite;
+}
+
+@keyframes kitchenPulse {
+  0%,
+  100% {
+    opacity: 1;
+  }
+
+  50% {
+    opacity: 0.4;
+  }
+}
+
+/* INSTRUCTIONS */
+
+.instruction {
+  position: absolute;
+
+  bottom: 15px;
+  left: 50%;
+
+  width: max-content;
+  max-width: 90%;
+
+  padding: 9px 16px;
+
+  transform: translateX(-50%);
+
+  background: rgba(0, 0, 0, 0.72);
+
+  color: #ddd;
+
+  font-size: 11px;
+
+  text-align: center;
+
+  pointer-events: none;
+}
+
+/* =========================================
+   INGREDIENT CONTROLS
+========================================= */
+
+.ingredients {
+  display: grid;
+
+  grid-template-columns:
+    repeat(4, minmax(0, 1fr));
+
+  gap: 1px;
+
+  background: #454545;
+}
+
+.ingredients button {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+
+  gap: 4px;
+
+  min-height: 65px;
+
+  padding: 12px;
+
+  border: 1px solid transparent;
+
+  background: #202020;
+  color: white;
+
+  text-align: left;
+  font-size: 12px;
+
+  cursor: grab;
+
+  transition:
+    background 180ms ease,
+    border-color 180ms ease;
+}
+
+.ingredients button:hover {
+  background: #303030;
+
+  border-color: #777;
+}
+
+.ingredients button:active {
+  cursor: grabbing;
+}
+
+.ingredients strong {
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.ingredients span {
+  color: #bbb;
+}
+
+/* =========================================
+   KITCHEN RECEIPT
+========================================= */
+
+.receipt {
+  position: relative;
+
+  align-self: start;
+
+  padding: 24px;
+
+  background: #f5f3ed;
+  color: #171717;
+}
+
+.receiptBrand {
+  display: block;
+
+  margin-bottom: 12px;
+
+  color: #d10d14;
+
+  font-size: 9px;
+  font-weight: 900;
+  letter-spacing: 0.12em;
+}
+
+.receipt h2 {
+  margin: 0;
+
+  padding-bottom: 12px;
+
+  border-bottom: 2px solid #171717;
+
+  font-family:
+    var(--font-anton),
+    Impact,
+    sans-serif;
+
+  font-size: 28px;
+  line-height: 1.2;
+}
+
+.lines {
+  min-height: 85px;
+
+  padding: 12px 0;
+
+  font-size: 13px;
+}
+
+.lines p {
+  color: #777;
+
+  font-size: 12px;
+}
+
+.lines > div,
+.season,
+.total {
+  display: flex;
+
+  justify-content: space-between;
+  align-items: center;
+
+  gap: 8px;
+}
+
+.lines > div {
+  padding: 7px 0;
+
+  border-bottom:
+    1px dashed #ccc;
+}
+
+.lines button {
+  padding: 4px 8px;
+
+  border: none;
+
+  background: transparent;
+  color: #b20b12;
+
+  font-size: 18px;
+  font-weight: 700;
+}
+
+.receipt h3 {
+  margin: 15px 0 10px;
+
+  font-size: 11px;
+  font-weight: 900;
+  letter-spacing: 0.08em;
+}
+
+/* =========================================
+   SEASONING OPTIONS
+========================================= */
+
+.season {
+  width: 100%;
+
+  margin-bottom: 5px;
+
+  padding: 10px;
+
+  border: 1px solid #ccc;
+
+  background: transparent;
+
+  font-size: 12px;
+
+  text-align: left;
+}
+
+.season:hover {
+  border-color: #d10d14;
+}
+
+.season[aria-pressed="true"] {
+  border-color: #d10d14;
+
+  background: #f5d9d9;
+
+  color: #ad080e;
+}
+
+/* =========================================
+   PRICE
+========================================= */
+
+.total {
+  margin-top: 20px;
+
+  padding: 14px 0;
+
+  border-top: 2px solid #171717;
+
+  font-size: 15px;
+  font-weight: 800;
+}
+
+.total strong {
+  color: #d10d14;
+
+  font-size: 26px;
+  font-weight: 900;
+}
+
+/* =========================================
+   ORDER BUTTON
+========================================= */
+
+.order {
+  width: 100%;
+
+  min-height: 52px;
+
+  padding: 14px;
+
+  border: none;
+
+  background: #d10d14;
+  color: white;
+
+  font-size: 13px;
+  font-weight: 900;
+
+  transition:
+    background 180ms ease;
+}
+
+.order:hover:not(:disabled) {
+  background: #ad080e;
+}
+
+.order:disabled {
+  opacity: 0.45;
+
+  cursor: not-allowed;
+}
+
+.receipt a {
+  display: block;
+
+  margin-top: 12px;
+
+  color: #d10d14;
+
+  font-size: 12px;
+  font-weight: 800;
+
+  text-align: center;
+  text-decoration: underline;
+}
+
+.receiptNote {
+  margin: 18px 0 0;
+
+  color: #777;
+
+  font-size: 10px;
+
+  text-align: center;
+}
+
+/* =========================================
+   TABLET
+========================================= */
+
+@media (max-width: 900px) {
+  .layout {
+    grid-template-columns: 1fr;
+  }
+
+  .receipt {
+    width: 100%;
+  }
+
+  .canvas {
+    height: 480px;
+  }
+}
+
+/* =========================================
+   MOBILE
+========================================= */
+
+@media (max-width: 550px) {
+  .page {
+    padding: 24px 14px 40px;
+  }
+
+  .header {
+    align-items: flex-start;
+  }
+
+  .header h1 {
+    font-size: 34px;
+  }
+
+  .header button {
+    padding: 8px;
+
+    font-size: 10px;
+  }
+
+  .ingredients {
+    grid-template-columns:
+      repeat(2, minmax(0, 1fr));
+  }
+
+  .canvas {
+    height: 350px;
+  }
+
+  .tools {
+    flex-wrap: wrap;
+  }
+
+  .tools span {
+    font-size: 10px;
+  }
+
+  .tools button {
+    padding: 8px 10px;
+  }
+
+  .liveIndicator {
+    top: 10px;
+    left: 10px;
+
+    font-size: 9px;
+  }
+
+  .instruction {
+    font-size: 10px;
+  }
+
+  .receipt {
+    padding: 20px;
+  }
+}

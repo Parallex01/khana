@@ -1,0 +1,3 @@
+import PageShell from "@/components/ui/PageShell";
+const faqs = [["Do you deliver?", "Yes. KHANA is built for delivery, so every dish is packed to travel well."], ["How long does an order take?", "Most orders leave our kitchen in around 30–40 minutes."], ["Can I customise my meal?", "Start with the Build Your Meal station for our customisable options." ]];
+export default function Page() { return <PageShell eyebrow="NEED TO KNOW" title="QUESTIONS, ANSWERED." intro="The useful stuff, in one place."><div className="khana-faq-list">{faqs.map(([question, answer]) => <details key={question}><summary>{question}</summary><p>{answer}</p></details>)}</div></PageShell>; }

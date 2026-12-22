@@ -1,0 +1,1 @@
+export default function OrderLookup() { return <form className="khana-track-form"><label>Order number<input placeholder="e.g. KH-1042" /></label><button className="khana-button khana-button-primary" type="submit">LOOK IT UP</button></form>; }

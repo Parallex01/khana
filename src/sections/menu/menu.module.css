@@ -1,0 +1,1090 @@
+
+/* =========================================
+   KHANA — PREMIUM MENU
+========================================= */
+
+.page {
+  --menu-red: #d10d14;
+  --menu-black: #101010;
+  --menu-white: #f5f5f5;
+  --menu-muted: #656565;
+  --menu-border: #d8d5cf;
+
+  min-height: 100vh;
+
+  background: var(--menu-white);
+  color: var(--menu-black);
+}
+
+.container {
+  width: 100%;
+  max-width: 1600px;
+
+  margin-inline: auto;
+  padding-inline: clamp(20px, 5vw, 76px);
+}
+
+/* =========================================
+   COMPACT MENU HEADER
+========================================= */
+
+.header {
+  position: relative;
+
+  padding-block: clamp(32px, 4vw, 64px);
+
+  border-bottom: 1px solid var(--menu-border);
+}
+
+.headerLayout {
+  display: grid;
+  grid-template-columns: 1fr auto;
+
+  align-items: end;
+  gap: 40px;
+}
+
+.eyebrow {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+
+  margin-bottom: 16px;
+
+  color: var(--menu-red);
+
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.16em;
+}
+
+.redDot {
+  width: 7px;
+  height: 7px;
+
+  border-radius: 50%;
+
+  background: var(--menu-red);
+}
+
+.eyebrowLine {
+  width: 30px;
+  height: 1px;
+
+  background: var(--menu-red);
+}
+
+.heading {
+  margin: 0;
+
+  font-family:
+    var(--font-anton),
+    Impact,
+    sans-serif;
+
+  font-size: clamp(46px, 5.5vw, 86px);
+  font-weight: 900;
+  line-height: 0.98;
+  letter-spacing: -0.045em;
+}
+
+.heading span {
+  display: block;
+
+  color: var(--menu-red);
+}
+
+.intro {
+  max-width: 540px;
+
+  margin: 18px 0 0;
+
+  color: var(--menu-muted);
+
+  font-size: clamp(14px, 1.2vw, 18px);
+  line-height: 1.5;
+}
+
+/* =========================================
+   HEADER ASIDE
+========================================= */
+
+.headerAside {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+
+  gap: 22px;
+}
+
+.freshStamp {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+
+  padding: 14px 20px;
+
+  border: 1px solid var(--menu-red);
+
+  color: var(--menu-red);
+
+  transform: rotate(-3deg);
+}
+
+.freshStamp strong,
+.freshStamp small {
+  display: block;
+}
+
+.freshStamp strong {
+  font-size: 15px;
+  font-weight: 900;
+}
+
+.freshStamp small {
+  font-size: 9px;
+  font-weight: 800;
+  letter-spacing: 0.1em;
+}
+
+.builderLink {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+
+  padding-bottom: 6px;
+
+  border-bottom: 1px solid currentColor;
+
+  font-size: 11px;
+  font-weight: 900;
+  letter-spacing: 0.06em;
+
+  transition: color 180ms ease;
+}
+
+.builderLink:hover {
+  color: var(--menu-red);
+}
+
+/* =========================================
+   STICKY CATEGORY TOOLBAR
+========================================= */
+
+.toolbar {
+  position: sticky;
+  top: var(--navbar-height, 76px);
+
+  z-index: 30;
+
+  background: rgba(245, 245, 245, 0.97);
+
+  border-bottom: 1px solid var(--menu-border);
+
+  backdrop-filter: blur(12px);
+}
+
+.toolbarInner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+
+  min-height: 76px;
+
+  gap: 20px;
+}
+
+.categories {
+  display: flex;
+  align-items: center;
+
+  gap: 8px;
+
+  min-width: 0;
+
+  overflow-x: auto;
+
+  scrollbar-width: none;
+}
+
+.categories::-webkit-scrollbar {
+  display: none;
+}
+
+.categoryButton,
+.categoryActive {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+
+  flex-shrink: 0;
+
+  min-height: 42px;
+  padding: 10px 17px;
+
+  border: 1px solid #c8c5bf;
+
+  background: transparent;
+  color: var(--menu-black);
+
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.025em;
+
+  text-transform: uppercase;
+  white-space: nowrap;
+
+  transition:
+    background 180ms ease,
+    color 180ms ease,
+    border-color 180ms ease;
+}
+
+.categoryButton:hover {
+  border-color: var(--menu-black);
+
+  background: var(--menu-black);
+  color: white;
+}
+
+.categoryActive {
+  border-color: var(--menu-red);
+
+  background: var(--menu-red);
+  color: white;
+}
+
+/* =========================================
+   SEARCH
+========================================= */
+
+.search {
+  display: flex;
+  align-items: center;
+
+  flex-shrink: 0;
+
+  width: 245px;
+  min-height: 42px;
+
+  gap: 10px;
+  padding: 8px 13px;
+
+  border: 1px solid #c8c5bf;
+
+  transition: border-color 180ms ease;
+}
+
+.search:focus-within {
+  border-color: var(--menu-red);
+}
+
+.search > svg {
+  flex-shrink: 0;
+
+  color: #777;
+}
+
+.search input {
+  width: 100%;
+  min-width: 0;
+
+  padding: 0;
+
+  border: none;
+  outline: none;
+
+  background: transparent;
+  color: var(--menu-black);
+
+  font-size: 12px;
+}
+
+.search input:focus-visible {
+  outline: none;
+}
+
+.search input::-webkit-search-cancel-button {
+  display: none;
+}
+
+.search button {
+  display: grid;
+  place-items: center;
+
+  padding: 0;
+
+  border: none;
+
+  background: transparent;
+  color: #777;
+}
+
+/* =========================================
+   MENU COLLECTION
+========================================= */
+
+.collection {
+  padding-top: 28px;
+  padding-bottom: 70px;
+}
+
+.collectionHeader {
+  display: flex;
+  align-items: end;
+  justify-content: space-between;
+
+  gap: 20px;
+
+  margin-bottom: 24px;
+}
+
+.collectionEyebrow {
+  margin: 0 0 5px;
+
+  color: var(--menu-red);
+
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 0.14em;
+}
+
+.collectionHeader h2 {
+  margin: 0;
+
+  font-family: var(--font-anton), Impact, sans-serif;
+
+  font-size: clamp(27px, 3vw, 44px);
+  font-weight: 900;
+  line-height: 1;
+
+  text-transform: uppercase;
+}
+
+.dishCount {
+  color: #777;
+
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.1em;
+
+  white-space: nowrap;
+}
+
+/* =========================================
+   DISH GRID
+========================================= */
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+
+  align-items: stretch;
+
+  gap: 24px;
+}
+
+/* =========================================
+   DISH CARD
+========================================= */
+
+.card {
+  display: flex;
+  flex-direction: column;
+
+  min-width: 0;
+
+  border: 1px solid var(--menu-border);
+
+  background: #fff;
+
+  animation: cardEnter 500ms both;
+  animation-delay: var(--card-delay, 0ms);
+
+  transition:
+    border-color 250ms ease,
+    box-shadow 250ms ease;
+}
+
+.card:hover,
+.card:focus-within {
+  border-color: #b5afa7;
+
+  box-shadow: 0 12px 35px rgba(0, 0, 0, 0.07);
+}
+
+@keyframes cardEnter {
+  from {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* =========================================
+   FOOD IMAGE WORKSPACE
+========================================= */
+
+.visual {
+  position: relative;
+
+  aspect-ratio: 1.25;
+
+  overflow: hidden;
+  isolation: isolate;
+
+  background:
+    radial-gradient(
+      ellipse at 50% 42%,
+      #f4f0e8 0%,
+      #e7e2d8 65%,
+      #ded8cd 100%
+    );
+}
+
+.cardNumber {
+  position: absolute;
+
+  top: 22%;
+  left: 50%;
+
+  z-index: -1;
+
+  color: rgba(16, 16, 16, 0.045);
+
+  font-family: var(--font-anton), Impact, sans-serif;
+
+  font-size: clamp(100px, 15vw, 220px);
+  font-weight: 900;
+  line-height: 1;
+
+  transform: translateX(-50%);
+
+  user-select: none;
+  pointer-events: none;
+}
+
+.categoryTag {
+  position: absolute;
+
+  top: 15px;
+  left: 15px;
+
+  z-index: 5;
+
+  padding: 7px 11px;
+
+  background: var(--menu-black);
+  color: white;
+
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+
+  text-transform: uppercase;
+}
+
+.imageLink {
+  position: absolute;
+  inset: 0;
+
+  display: grid;
+  place-items: center;
+}
+
+.foodHalo {
+  position: absolute;
+
+  width: 67%;
+  aspect-ratio: 1;
+
+  border: 1px solid rgba(16, 16, 16, 0.1);
+  border-radius: 50%;
+
+  transition:
+    transform 600ms ease,
+    border-color 400ms ease;
+}
+
+.foodHalo::after {
+  content: "";
+
+  position: absolute;
+  inset: -15px;
+
+  border: 1px dashed rgba(16, 16, 16, 0.1);
+  border-radius: 50%;
+}
+
+.foodShadow {
+  position: absolute;
+
+  bottom: 12%;
+  left: 50%;
+
+  width: 52%;
+  height: 10%;
+
+  border-radius: 50%;
+
+  background: rgba(16, 16, 16, 0.22);
+
+  filter: blur(18px);
+
+  transform: translateX(-50%);
+
+  transition:
+    opacity 500ms ease,
+    transform 500ms ease;
+}
+
+.foodImage {
+  position: relative;
+
+  width: 88%;
+  height: 88%;
+
+  object-fit: contain;
+
+  filter: drop-shadow(
+    0 12px 12px rgba(0, 0, 0, 0.13)
+  );
+
+  transition:
+    transform 600ms cubic-bezier(0.2, 0.75, 0.25, 1),
+    filter 500ms ease;
+
+  will-change: transform;
+}
+
+.card:hover .foodImage,
+.card:focus-within .foodImage {
+  transform:
+    translateY(-15px)
+    rotate(-5deg)
+    scale(1.06);
+}
+
+.card:hover .foodHalo,
+.card:focus-within .foodHalo {
+  transform: scale(1.12) rotate(20deg);
+
+  border-color: rgba(209, 13, 20, 0.3);
+}
+
+.card:hover .foodShadow {
+  opacity: 0.65;
+
+  transform: translateX(-50%) scale(0.85);
+}
+
+/* =========================================
+   INGREDIENT REVEAL
+========================================= */
+
+.visualHint {
+  position: absolute;
+
+  bottom: 13px;
+  left: 50%;
+
+  display: flex;
+  align-items: center;
+  gap: 7px;
+
+  color: #59544c;
+
+  font-size: 9px;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+
+  white-space: nowrap;
+
+  transform: translateX(-50%);
+
+  pointer-events: none;
+
+  transition: opacity 200ms ease;
+}
+
+.ingredientReveal {
+  position: absolute;
+
+  right: 0;
+  bottom: 0;
+  left: 0;
+
+  z-index: 6;
+
+  padding: 16px 18px;
+
+  background: rgba(16, 16, 16, 0.94);
+  color: white;
+
+  backdrop-filter: blur(10px);
+
+  transform: translateY(105%);
+
+  pointer-events: none;
+
+  transition:
+    transform 450ms cubic-bezier(0.2, 0.75, 0.25, 1);
+}
+
+.card:hover .ingredientReveal,
+.card:focus-within .ingredientReveal {
+  transform: translateY(0);
+}
+
+.card:hover .visualHint,
+.card:focus-within .visualHint {
+  opacity: 0;
+}
+
+.ingredientHeading {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+
+  margin-bottom: 12px;
+
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 0.1em;
+}
+
+.ingredientHeading svg {
+  color: #ff454b;
+}
+
+.ingredientTags {
+  display: flex;
+  flex-wrap: wrap;
+
+  gap: 6px;
+}
+
+.ingredientTags span {
+  padding: 5px 9px;
+
+  border: 1px solid rgba(255, 255, 255, 0.22);
+
+  color: #eee;
+
+  font-size: 10px;
+  line-height: 1.3;
+}
+
+/* =========================================
+   CARD INFORMATION
+========================================= */
+
+.cardBody {
+  display: flex;
+  flex-direction: column;
+
+  flex: 1;
+
+  padding: 22px;
+}
+
+.cardHeading {
+  display: flex;
+  justify-content: space-between;
+  align-items: start;
+
+  gap: 14px;
+}
+
+.cardHeading h3 {
+  margin: 0;
+
+  font-family: var(--font-anton), Impact, sans-serif;
+
+  font-size: clamp(23px, 2vw, 32px);
+  font-weight: 800;
+  line-height: 1.05;
+
+  text-transform: uppercase;
+
+  transition: color 180ms ease;
+}
+
+.cardHeading a:hover h3 {
+  color: var(--menu-red);
+}
+
+.price {
+  flex-shrink: 0;
+
+  color: var(--menu-red);
+
+  font-size: 22px;
+  font-weight: 900;
+
+  white-space: nowrap;
+}
+
+.description {
+  margin: 13px 0 20px;
+
+  color: #686868;
+
+  font-size: 13px;
+  line-height: 1.65;
+}
+
+/* =========================================
+   CARD FOOTER
+========================================= */
+
+.cardFooter {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+
+  flex-wrap: wrap;
+
+  gap: 12px;
+
+  margin-top: auto;
+  padding-top: 17px;
+
+  border-top: 1px solid #e1ded8;
+}
+
+.detailsLink {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+
+  font-size: 10px;
+  font-weight: 900;
+  letter-spacing: 0.06em;
+
+  white-space: nowrap;
+
+  transition: color 180ms ease;
+}
+
+.detailsLink:hover {
+  color: var(--menu-red);
+}
+
+.detailsLink svg {
+  transition: transform 180ms ease;
+}
+
+.detailsLink:hover svg {
+  transform: translate(2px, -2px);
+}
+
+.cardActions {
+  margin-left: auto;
+}
+
+.cardActions :global(.khana-button) {
+  min-height: 40px;
+
+  padding: 10px 16px;
+
+  font-size: 12px;
+  font-weight: 800;
+}
+
+.cardActions :global(.dish-added) {
+  flex-wrap: wrap;
+
+  gap: 7px;
+
+  font-size: 10px;
+}
+
+/* =========================================
+   EMPTY SEARCH
+========================================= */
+
+.empty {
+  display: flex;
+  flex-direction: column;
+
+  align-items: center;
+  justify-content: center;
+
+  min-height: 300px;
+
+  padding: 40px 20px;
+
+  border: 1px dashed #bbb;
+
+  text-align: center;
+}
+
+.empty > svg {
+  color: var(--menu-red);
+}
+
+.empty h2 {
+  margin: 18px 0 8px;
+
+  font-family: var(--font-anton), Impact, sans-serif;
+
+  font-size: 30px;
+  font-weight: 800;
+}
+
+.empty p {
+  margin: 0 0 22px;
+
+  color: #777;
+
+  font-size: 14px;
+}
+
+.empty button {
+  padding: 12px 22px;
+
+  border: 0;
+
+  background: var(--menu-red);
+  color: white;
+
+  font-size: 12px;
+  font-weight: 800;
+}
+
+/* =========================================
+   CUSTOM MEAL CTA
+========================================= */
+
+.customMeal {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+
+  gap: 35px;
+
+  margin-top: 55px;
+  padding: clamp(25px, 4vw, 48px);
+
+  background: var(--menu-black);
+  color: white;
+}
+
+.customMeal p {
+  margin: 0 0 8px;
+
+  color: #ff454b;
+
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.14em;
+}
+
+.customMeal h2 {
+  margin: 0 0 12px;
+
+  font-family: var(--font-anton), Impact, sans-serif;
+
+  font-size: clamp(28px, 3vw, 46px);
+  font-weight: 900;
+  line-height: 1;
+}
+
+.customMeal span {
+  color: #b5b5b5;
+
+  font-size: 14px;
+}
+
+.customMeal > a {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+
+  flex-shrink: 0;
+
+  gap: 18px;
+
+  min-height: 54px;
+  padding: 15px 24px;
+
+  background: var(--menu-red);
+  color: white;
+
+  font-size: 13px;
+  font-weight: 800;
+
+  transition: background 180ms ease;
+}
+
+.customMeal > a:hover {
+  background: #ae080e;
+}
+
+/* =========================================
+   TABLET
+========================================= */
+
+@media (max-width: 1100px) {
+  .toolbarInner {
+    flex-wrap: wrap;
+
+    gap: 12px;
+
+    padding-block: 14px;
+  }
+
+  .categories {
+    width: 100%;
+  }
+
+  .search {
+    width: 100%;
+  }
+
+  .grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+/* =========================================
+   MOBILE
+========================================= */
+
+@media (max-width: 650px) {
+  .header {
+    padding-block: 30px;
+  }
+
+  .headerLayout {
+    grid-template-columns: 1fr;
+
+    gap: 20px;
+  }
+
+  .heading {
+    font-size: clamp(40px, 10vw, 64px);
+  }
+
+  .headerAside {
+    align-items: flex-start;
+  }
+
+  .freshStamp {
+    display: none;
+  }
+
+  .toolbarInner {
+    gap: 10px;
+
+    padding-block: 12px;
+  }
+
+  .categoryButton,
+  .categoryActive {
+    min-height: 38px;
+
+    padding: 9px 12px;
+
+    font-size: 10px;
+  }
+
+  .collection {
+    padding-top: 24px;
+    padding-bottom: 40px;
+  }
+
+  .collectionHeader {
+    margin-bottom: 18px;
+  }
+
+  .grid {
+    grid-template-columns: 1fr;
+
+    gap: 20px;
+  }
+
+  .visual {
+    aspect-ratio: 1.3;
+  }
+
+  .cardBody {
+    padding: 18px;
+  }
+
+  .cardHeading h3 {
+    font-size: 26px;
+  }
+
+  .price {
+    font-size: 20px;
+  }
+
+  .customMeal {
+    flex-direction: column;
+
+    align-items: flex-start;
+
+    margin-top: 30px;
+  }
+
+  .customMeal > a {
+    width: 100%;
+  }
+}
+
+/* =========================================
+   TOUCH DEVICES
+========================================= */
+
+@media (hover: none) {
+  .visualHint {
+    display: none;
+  }
+
+  .ingredientReveal {
+    position: relative;
+
+    margin-top: 0;
+
+    transform: none;
+  }
+
+  .visual {
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+
+    aspect-ratio: auto;
+    min-height: 320px;
+  }
+
+  .imageLink {
+    position: relative;
+
+    min-height: 250px;
+  }
+
+  .foodImage {
+    max-height: 250px;
+  }
+}
+
+/* =========================================
+   REDUCED MOTION
+========================================= */
+
+@media (prefers-reduced-motion: reduce) {
+  .card,
+  .foodImage,
+  .foodHalo,
+  .ingredientReveal {
+    animation: none;
+    transition: none;
+  }
+}

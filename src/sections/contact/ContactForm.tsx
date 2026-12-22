@@ -1,0 +1,1 @@
+export default function ContactForm() { return <form className="khana-form"><label>Name<input name="name" required /></label><label>Email<input name="email" type="email" required /></label><label>Message<textarea name="message" rows={5} required /></label><button className="khana-button khana-button-primary" type="submit">SEND MESSAGE</button></form>; }

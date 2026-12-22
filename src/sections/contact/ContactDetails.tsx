@@ -1,0 +1,1 @@
+export default function ContactDetails() { return <aside className="khana-contact-card"><p className="khana-page-eyebrow">FIND THE TEAM</p><h2>Usually online.<br />Always hungry.</h2><p>For order help, use the order tracker.</p></aside>; }

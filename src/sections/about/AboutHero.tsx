@@ -1,0 +1,1 @@
+export default function AboutHero() { return <header className="khana-page-hero"><p className="khana-page-eyebrow">OUR KITCHEN</p><h1 className="display-heading">GOOD FOOD HAS A POINT OF VIEW.</h1></header>; }

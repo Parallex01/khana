@@ -1,0 +1,2 @@
+interface DraggableIngredientProps { id: string; name: string; emoji?: string; onAdd: (id: string) => void; }
+export default function DraggableIngredient({ id, name, emoji = "•", onAdd }: DraggableIngredientProps) { return <button type="button" className="ingredient-tile" draggable onDragStart={(event) => event.dataTransfer.setData("text/plain", id)} onClick={() => onAdd(id)}><span className="ingredient-emoji">{emoji}</span><strong>{name}</strong></button>; }

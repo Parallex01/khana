@@ -1,0 +1,1 @@
+export default function CartSummary({ subtotal, delivery = 30 }: { subtotal: number; delivery?: number }) { return <aside className="cart-summary"><div><span>Food</span><strong>₹{subtotal}</strong></div><div><span>Delivery</span><strong>₹{delivery}</strong></div><div className="summary-total"><span>Total</span><strong>₹{subtotal + delivery}</strong></div></aside>; }

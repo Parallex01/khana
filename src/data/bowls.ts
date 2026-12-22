@@ -1,0 +1,1 @@
+export const bowls = [{ id: "classic", name: "Classic bowl", description: "A generous everyday bowl", price: 79 }, { id: "large", name: "Big bowl", description: "For serious cravings", price: 99 }] as const;
