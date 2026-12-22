@@ -1,0 +1,430 @@
+
+/* ========================================
+   KHANA — PREMIUM PACKAGING EXPERIENCE
+======================================== */
+
+.khana-packaging.khana-packaging {
+  padding:
+    clamp(32px, 4vw, 60px)
+    clamp(20px, 5vw, 80px)
+    34px;
+
+  background: radial-gradient(
+    ellipse at 50% 48%,
+    #e52b30 0%,
+    #d10d14 48%,
+    #a90810 100%
+  );
+
+  isolation: isolate;
+}
+
+/* ========================================
+   HEADING
+======================================== */
+
+.khana-packaging .khana-packaging-header {
+  margin: 0 0 18px;
+  z-index: 1;
+}
+
+.khana-packaging .khana-packaging-header h2 {
+  font-size: clamp(34px, 5.2vw, 82px);
+  line-height: 1.05;
+  font-weight: 800;
+  letter-spacing: -0.045em;
+}
+
+.khana-packaging .khana-packaging-header h2 span {
+  display: inline;
+  margin-left: 0.22em;
+}
+
+/* ========================================
+   PACKAGING LAYOUT
+======================================== */
+
+.khana-packaging .khana-packaging-layout {
+  grid-template-columns:
+    minmax(0, 1fr)
+    minmax(0, 2.6fr)
+    minmax(0, 1fr);
+
+  gap: clamp(12px, 2vw, 32px);
+  align-items: center;
+}
+
+/* ========================================
+   INTERACTIVE STAGE
+======================================== */
+
+.khana-packaging .khana-packaging-stage {
+  --box-size: clamp(220px, 22vw, 320px);
+  --box-height: calc(var(--box-size) * 0.29);
+
+  height: calc(var(--box-size) * 1.65 + 55px);
+
+  perspective: 2200px;
+  touch-action: pan-y;
+}
+
+.khana-packaging .khana-package-rotation {
+  margin-top: calc(var(--box-size) * 0.62);
+}
+
+/* SOFT CONTACT SHADOW */
+
+.khana-packaging .khana-packaging-stage::before {
+  content: "";
+
+  position: absolute;
+
+  width: 65%;
+  height: 9%;
+
+  bottom: 5%;
+
+  background: #510509;
+
+  border-radius: 50%;
+
+  filter: blur(20px);
+
+  opacity: 0.55;
+
+  pointer-events: none;
+}
+
+/* ========================================
+   SIDE ANNOTATIONS
+======================================== */
+
+.khana-packaging .khana-packaging-notes {
+  gap: clamp(30px, 4vw, 64px);
+}
+
+.khana-packaging .khana-packaging-note {
+  position: relative;
+
+  border-color: #ffffff55;
+
+  padding-top: 15px;
+}
+
+.khana-packaging .khana-packaging-note h3 {
+  font-size: clamp(17px, 1.55vw, 25px);
+  font-weight: 700;
+
+  margin-bottom: 8px;
+}
+
+.khana-packaging .khana-packaging-note p {
+  font-size: 14px;
+  line-height: 1.55;
+
+  max-width: 28ch;
+}
+
+.khana-packaging
+  .khana-packaging-notes-right p {
+  margin-left: auto;
+}
+
+/* ========================================
+   PREMIUM PACKAGING MATERIALS
+======================================== */
+
+/* MATTE BLACK EXTERIOR */
+
+.khana-packaging .khana-wall-exterior,
+.khana-packaging .khana-package-lid-top {
+  background: linear-gradient(
+    145deg,
+    #292929,
+    #101010 65%,
+    #202020
+  );
+}
+
+/* KRAFT CARDBOARD INTERIOR */
+
+.khana-packaging .khana-wall-interior,
+.khana-packaging .khana-package-lid-bottom {
+  background:
+    repeating-linear-gradient(
+      97deg,
+      #ffffff08 0 1px,
+      transparent 1px 4px
+    ),
+    linear-gradient(
+      135deg,
+      #e0c6a0,
+      #b99a72
+    );
+}
+
+/* ========================================
+   BURGER MATERIALS
+======================================== */
+
+/* TOP BUN */
+
+.khana-packaging .khana-burger-top {
+  background: radial-gradient(
+    ellipse at 34% 24%,
+    #ffe0a1,
+    #df9947 50%,
+    #a85c23 94%
+  );
+
+  box-shadow:
+    inset 0 5px 12px #fff5,
+    inset 0 -12px 18px #71320d66;
+}
+
+/* GRILLED PATTY */
+
+.khana-packaging .khana-burger-patty {
+  background: repeating-radial-gradient(
+    ellipse at 33% 41%,
+    #75452c 0 2px,
+    #482719 3px 5px,
+    #623923 6px 8px
+  );
+}
+
+/* LETTUCE */
+
+.khana-packaging .khana-burger-lettuce {
+  background: repeating-radial-gradient(
+    ellipse at 35% 30%,
+    #83a93e 0 5px,
+    #4e7628 6px 10px
+  );
+}
+
+/* ========================================
+   INTERACTIVE FOOD
+======================================== */
+
+.khana-packaging
+  .khana-package-model:not(.is-packed)
+  :is(.khana-box-burger, .khana-box-fries) {
+  pointer-events: auto;
+  cursor: crosshair;
+}
+
+.khana-packaging .khana-box-burger > div,
+.khana-packaging .khana-box-fry {
+  transition:
+    transform 0.65s cubic-bezier(0.2, 0.8, 0.2, 1),
+    translate 0.65s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+/* ========================================
+   EXPLODED BURGER ANIMATION
+======================================== */
+
+/* BOTTOM BUN */
+
+.khana-packaging
+  .khana-package-model:not(.is-packed)
+  .khana-box-burger:is(:hover, :focus-visible)
+  .khana-burger-bottom {
+  transform: translateZ(8px);
+}
+
+/* PATTY */
+
+.khana-packaging
+  .khana-package-model:not(.is-packed)
+  .khana-box-burger:is(:hover, :focus-visible)
+  .khana-burger-patty {
+  transform:
+    translateZ(32px)
+    scale(1.03);
+}
+
+/* CHEESE */
+
+.khana-packaging
+  .khana-package-model:not(.is-packed)
+  .khana-box-burger:is(:hover, :focus-visible)
+  .khana-burger-cheese {
+  transform:
+    translateZ(57px)
+    rotate(25deg);
+}
+
+/* LETTUCE */
+
+.khana-packaging
+  .khana-package-model:not(.is-packed)
+  .khana-box-burger:is(:hover, :focus-visible)
+  .khana-burger-lettuce {
+  transform:
+    translateZ(82px)
+    scale(1.08);
+}
+
+/* TOMATO */
+
+.khana-packaging
+  .khana-package-model:not(.is-packed)
+  .khana-box-burger:is(:hover, :focus-visible)
+  .khana-burger-tomato {
+  transform: translateZ(107px);
+}
+
+/* TOP BUN */
+
+.khana-packaging
+  .khana-package-model:not(.is-packed)
+  .khana-box-burger:is(:hover, :focus-visible)
+  .khana-burger-top {
+  transform:
+    translateZ(140px)
+    scale(0.98);
+}
+
+/* ========================================
+   FRENCH FRIES ANIMATION
+======================================== */
+
+.khana-packaging
+  .khana-package-model:not(.is-packed)
+  .khana-box-fries:is(:hover, :focus-visible)
+  .khana-box-fry {
+  translate: 0 -15px 24px;
+}
+
+/* DIFFERENT FRY LENGTHS */
+
+.khana-packaging
+  .khana-box-fry:nth-child(3n) {
+  height: 43%;
+}
+
+.khana-packaging
+  .khana-box-fry:nth-child(4n) {
+  height: 57%;
+}
+
+/* ========================================
+   PACKAGING CONTROLS
+======================================== */
+
+.khana-packaging .khana-packaging-controls {
+  flex-wrap: wrap;
+
+  gap: 10px;
+
+  margin-top: 8px;
+}
+
+.khana-packaging .khana-packaging-toggle,
+.khana-packaging .khana-packaging-reset {
+  border: 1px solid #ffffff90;
+
+  padding: 9px 20px;
+
+  min-height: 44px;
+
+  font-size: 13px;
+  font-weight: 700;
+
+  color: white;
+  background: transparent;
+}
+
+.khana-packaging .khana-packaging-toggle {
+  background: #101010;
+  border-color: #101010;
+}
+
+.khana-packaging
+  .khana-packaging-controls
+  button:focus-visible {
+  outline-color: white;
+}
+
+.khana-packaging .khana-packaging-instruction {
+  flex-basis: 100%;
+
+  font-family:
+    var(--font-manrope),
+    Arial,
+    sans-serif;
+
+  font-size: 13px;
+
+  min-height: 0;
+
+  opacity: 0.9;
+}
+
+/* ========================================
+   TABLET
+======================================== */
+
+@media (max-width: 900px) {
+  .khana-packaging .khana-packaging-layout {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .khana-packaging .khana-packaging-stage {
+    grid-column: 1 / -1;
+    grid-row: 1;
+
+    --box-size: clamp(190px, 42vw, 290px);
+  }
+
+  .khana-packaging
+    .khana-packaging-notes-left {
+    grid-column: 1;
+    grid-row: 2;
+  }
+
+  .khana-packaging
+    .khana-packaging-notes-right {
+    grid-column: 2;
+    grid-row: 2;
+
+    text-align: left;
+  }
+
+  .khana-packaging
+    .khana-packaging-notes-right p {
+    margin-left: 0;
+  }
+}
+
+/* ========================================
+   MOBILE
+======================================== */
+
+@media (max-width: 600px) {
+  .khana-packaging
+    .khana-packaging-header h2 span {
+    display: block;
+    margin-left: 0;
+  }
+
+  .khana-packaging .khana-packaging-stage {
+    --box-size: clamp(165px, 52vw, 220px);
+  }
+
+  .khana-packaging .khana-packaging-note p {
+    font-size: 12px;
+  }
+}
+
+/* ========================================
+   ACCESSIBILITY
+======================================== */
+
+@media (prefers-reduced-motion: reduce) {
+  .khana-packaging * {
+    transition: none !important;
+  }
+}

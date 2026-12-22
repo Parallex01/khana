@@ -1,13 +1,15 @@
+
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import "./packaging-premium.css";
 
 export default function PackagingExperience() {
-  const [packed, setPacked] = useState(false);
+  const [packed, setPacked] = useState(true);
 
   const [rotation, setRotation] = useState({
-    x: -42,
-    y: -20,
+    x: -35,
+    y: -12,
   });
 
   const sectionRef = useRef<HTMLElement>(null);
@@ -42,8 +44,8 @@ export default function PackagingExperience() {
           hasAnimated.current = true;
 
           animationTimer.current = setTimeout(() => {
-            setPacked(true);
-          }, 1400);
+            setPacked(false);
+          }, 650);
 
           observer.disconnect();
         }
@@ -124,7 +126,14 @@ export default function PackagingExperience() {
           className="khana-packaging-stage"
 
           onPointerDown={(event) => {
-            if (event.button !== 0) return;
+            if (
+              event.button !== 0 ||
+              (event.target as HTMLElement).closest(
+                "button"
+              )
+            ) {
+              return;
+            }
 
             dragging.current = true;
 
@@ -151,14 +160,20 @@ export default function PackagingExperience() {
 
             setRotation((previous) => ({
               x: Math.max(
-                -75,
+                -48,
                 Math.min(
-                  -15,
+                  -28,
                   previous.x - dy * 0.4
                 )
               ),
 
-              y: previous.y + dx * 0.5,
+              y: Math.max(
+                -35,
+                Math.min(
+                  35,
+                  previous.y + dx * 0.5
+                )
+              ),
             }));
 
             previousPointer.current = {
@@ -224,7 +239,11 @@ export default function PackagingExperience() {
 
                   {/* BURGER */}
 
-                  <div className="khana-box-burger">
+                  <div
+                    className="khana-box-burger"
+                    tabIndex={packed ? -1 : 0}
+                    aria-label="Burger layers — hover or focus to explore"
+                  >
 
                     <div className="khana-burger-bottom" />
 
@@ -268,7 +287,11 @@ export default function PackagingExperience() {
 
                   {/* FRENCH FRIES */}
 
-                  <div className="khana-box-fries">
+                  <div
+                    className="khana-box-fries"
+                    tabIndex={packed ? -1 : 0}
+                    aria-label="Fries — hover or focus to explore"
+                  >
 
                     <div className="khana-fries-container">
                       <strong>KHANA</strong>
@@ -490,9 +513,31 @@ export default function PackagingExperience() {
 
       </div>
 
-      {/* INTERACTION INSTRUCTIONS */}
+      {/* INTERACTION CONTROLS */}
 
       <div className="khana-packaging-controls">
+
+        <button
+          type="button"
+          className="khana-packaging-toggle"
+          onClick={togglePackaging}
+          aria-expanded={!packed}
+        >
+          {packed ? "Open box" : "Close box"}
+        </button>
+
+        <button
+          type="button"
+          className="khana-packaging-reset"
+          onClick={() =>
+            setRotation({
+              x: -35,
+              y: -12,
+            })
+          }
+        >
+          Reset view
+        </button>
 
         <p className="khana-packaging-instruction">
           {packed
